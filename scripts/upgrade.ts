@@ -1,9 +1,11 @@
 import { ethers, upgrades } from 'hardhat';
 
 async function main() {
-const GreeterV2 = await ethers.getContractFactory('GreeterV2');
-  const greeter = await upgrades.upgradeProxy(BOX_ADDRESS, GreeterV2);
-  console.log('Greeter upgraded to the address address: ', greeter.address);
+  const proxyAddress = process.env.PROXY_ADDRESS;
+  const BloxV2 = await ethers.getContractFactory('BloxV2');
+  console.log('Running upgrade...');
+  const bloxV2 = await upgrades.upgradeProxy(proxyAddress, BloxV2);
+  console.log(`BloxV2 upgraded at: ${bloxV2.address}`);
 }
 
 main()
