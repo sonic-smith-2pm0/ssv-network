@@ -2,10 +2,10 @@ import { ethers, upgrades } from 'hardhat';
 
 async function main() {
   const proxyAddress = process.env.PROXY_ADDRESS;
-  const ContractUpgraded = await ethers.getContractFactory('SSVNetwork');
+  const ContractUpgraded = await ethers.getContractFactory('SSVRegister');
   console.log('Running upgrade...');
   const newContract = await upgrades.upgradeProxy(proxyAddress, ContractUpgraded);
-  console.log(`SSV Register upgraded at: ${newContract.address}`);
+  console.log(`SSVRegister upgraded at: ${newContract.address}`);
 }
 
 main()
